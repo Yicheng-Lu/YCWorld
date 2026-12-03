@@ -14,7 +14,7 @@ python -m http.server 8080
 
 ## GitHub Pages 在线预览
 
-仓库推送到 `main` 或 `master` 分支后，`.github/workflows/pages.yml` 会自动发布静态网站。首次发布前，在 GitHub 仓库打开 **Settings → Pages**，将 **Build and deployment → Source** 设为 **GitHub Actions**。工作流完成后，可从 Pages 页面或 Actions 部署记录打开预览地址。
+GitHub Pages 当前从 `master` 分支根目录自动发布。推送新提交后，GitHub 会自动构建并更新静态网站。预览地址为 `https://yicheng-lu.github.io/YCWorld/`。
 
 地图数据和网页文件由工作流一起发布。情侣资料、回忆和媒体目前只保存在录入数据的浏览器中，不会随网站发布，也不会自动同步到另一台设备。
 
