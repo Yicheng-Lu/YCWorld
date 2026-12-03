@@ -1,0 +1,8 @@
+Map boundary data: Natural Earth, version 5.1.2, 1:50m scale.
+Natural Earth vector and raster map data are public domain.
+Source: https://github.com/nvkelso/natural-earth-vector
+
+Global first-level administrative boundaries: Natural Earth 1:50m Admin-1 States and Provinces, version 5.1.2 (world-provinces.json).
+City coordinates: Natural Earth 1:10m Populated Places, version 5.1.2 (cities.json).
+Chinese city names: Natural Earth Quick Start populated-places NAME_ZH field, served by Esri ArcGIS (city-names-zh.json; 7,342 places).
+Source: https://services.arcgis.com/0xnwbwUttaTjns4i/ArcGIS/rest/services/Natural_Earth_quick_start/FeatureServer/5
