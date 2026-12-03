@@ -6,23 +6,25 @@
   <meta name="theme-color" content="#fbf8f3" />
   <meta name="description" content="把一起走过的路，和舍不得忘记的日子，好好收藏起来。" />
   <title>慢慢 · 我们的故事</title>
-  <link rel="stylesheet" href="./styles.css?v=20261216" />
-  <link rel="stylesheet" href="./styles-extra.css?v=20261216" />
+  <link rel="stylesheet" href="./src/css/styles.css?v=20261221" />
+  <link rel="stylesheet" href="./src/css/styles-extra.css?v=20261221" />
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar">
-      <a class="brand" href="#home" aria-label="慢慢首页"><span class="brand-mark">慢</span><span>慢慢<small>OUR LITTLE WORLD</small></span></a>
-      <div class="couple-card"><div class="avatars"><span id="couple-avatar-a">🐻</span><i>♡</i><span id="couple-avatar-b">🐰</span></div><strong id="couple-names">小熊 & 小兔</strong><small>在一起的第 <b id="days-count">328</b> 天</small><button type="button" id="edit-couple" class="profile-edit">编辑头像、名字和纪念日</button></div>
+      <a class="brand" href="#home" aria-label="返回首页"><span class="brand-mark" data-brand-logo>慢</span><span><b data-brand-title>慢慢</b><small>OUR LITTLE WORLD</small></span></a>
+      <div class="couple-card"><div class="avatars"><span id="couple-avatar-a">🐻</span><i>♡</i><span id="couple-avatar-b">🐰</span></div><strong id="couple-names">小熊 & 小兔</strong><small>在一起的第 <b id="days-count">328</b> 天</small></div>
       <nav class="side-nav" aria-label="主导航">
         <button class="nav-item active" data-view="home"><span>⌂</span>故事首页</button>
         <button class="nav-item" data-view="travel"><span>✈</span>一起去过 <em id="trip-count">0</em></button>
         <button class="nav-item" data-view="memories"><span>♡</span>珍藏回忆 <em id="memory-count">0</em></button>
+        <button class="nav-item" data-view="anniversaries"><span>♡</span>纪念日</button>
+        <button class="nav-item" data-view="settings"><span>⚙</span>网页设置</button>
       </nav>
       <div class="sidebar-foot"><span class="dot"></span>只属于我们的空间<div>每个小日子，都值得被记住。</div></div>
     </aside>
     <main class="main-area">
-      <header class="topbar"><div class="mobile-brand"><span class="brand-mark">慢</span><span>慢慢<small id="mobile-couple-summary"></small></span></div><span class="date-label" id="today-label"></span><div class="topbar-actions"><button type="button" id="edit-couple-mobile" class="profile-shortcut" aria-label="编辑情侣信息">♡</button><button class="top-add" id="top-add">＋ <span>记一件小事</span></button></div></header>
+      <header class="topbar"><div class="mobile-brand"><span class="brand-mark" data-brand-logo>慢</span><span><b data-brand-title>慢慢</b><small id="mobile-couple-summary"></small></span></div><span class="date-label" id="today-label"></span><div class="topbar-actions"><button class="top-add" id="top-add">＋ <span>记一件小事</span></button></div></header>
       <section class="view active" id="view-home">
         <div class="hero"><div class="hero-copy"><span class="eyebrow">OUR STORY, DAY BY DAY</span><h1>日子很慢，<br/>幸好有你。</h1><p>把一起走过的路，和舍不得忘记的日子，<br class="desktop-only"/>好好收藏起来。</p><button class="primary-button" data-goto="travel">打开我们的地图 <span>→</span></button><div class="hero-days">牵手走过 <b id="hero-days">328</b> 天 <span>♡</span></div></div><div class="hero-art"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="hero-stamp">✿</div><div class="hero-caption">每一次出发，都是<br/>故事的新一页 <span>♡</span></div><span class="art-cloud cloud-one">☁</span><span class="art-cloud cloud-two">☁</span></div></div>
         <div class="section-heading"><div><span class="eyebrow">LITTLE MOMENTS</span><h2>最近的心动瞬间</h2></div><button class="text-button" data-goto="memories">全部回忆 <span>→</span></button></div>
@@ -38,17 +40,37 @@
       </section>
       <section class="view" id="view-memories">
         <div class="page-heading"><div><span class="eyebrow">MEMORIES TO KEEP</span><h1>珍藏每一个瞬间</h1><p>平凡的日子，因为有你而闪闪发光。</p></div><button class="primary-button" id="add-memory">＋ 写下回忆</button></div>
-        <div class="memory-filters"><button class="active" data-filter="all">全部 <span id="filter-all">0</span></button><button data-filter="travel">旅行足迹 <span id="filter-travel">0</span></button><button data-filter="daily">日常点滴 <span id="filter-daily">0</span></button></div>
+        <div class="memory-filters" id="memory-filters" aria-label="回忆分类"></div>
         <div id="memory-grid" class="memory-grid"></div><div class="memories-empty" id="memories-empty"><div>♡</div><h3>故事还在第一页</h3><p>写下你们的第一个小回忆吧。</p><button class="primary-button" data-action="add-memory">＋ 写下回忆</button></div>
+      </section>
+      <section class="view" id="view-anniversaries">
+        <div class="page-heading"><div><span class="eyebrow">OUR SPECIAL DAYS</span><h1>一起记住的日子</h1><p>把重要的日期收好，等下一次一起庆祝。</p></div></div>
+        <div class="anniversary-hero"><span>♡</span><div><small>我们已经一起走过</small><strong id="anniversary-days">0 天</strong><p id="anniversary-next"></p></div></div>
+        <div class="section-heading"><div><span class="eyebrow">DATES TO REMEMBER</span><h2>我们的纪念日</h2></div></div>
+        <form id="anniversary-form" class="anniversary-form"><label class="field">纪念日名称<input name="title" maxlength="32" placeholder="例如：第一次旅行" required/></label><label class="field">日期<input name="date" type="date" required/></label><button class="primary-button" type="submit">＋ 添加纪念日</button></form>
+        <div id="anniversary-list" class="anniversary-list"></div>
+      </section>
+      <section class="view" id="view-settings">
+        <div class="page-heading"><div><span class="eyebrow">YOUR LITTLE WORLD</span><h1>网页设置</h1><p>统一调整网站名称、Logo、你们的信息和回忆分类。</p></div></div>
+        <div class="settings-layout">
+          <form id="site-settings-form" class="settings-card"><div class="settings-card-head"><span class="eyebrow">BRAND</span><h2>网站标识</h2></div><label class="field">网站标题<input name="brandTitle" maxlength="20" placeholder="例如：慢慢" required/></label><label class="field">Logo 文字<input name="brandMark" maxlength="4" placeholder="慢"/><small>可以填写 1–4 个汉字或表情；上传 Logo 图片后优先显示图片。</small></label><label class="field">Logo 图片<input name="brandImage" type="file" accept="image/*"/><small>图片保存在本设备，不会上传到服务器。</small></label><div id="brand-image-preview" class="brand-image-preview"></div><div class="settings-actions"><button class="primary-button" type="submit">保存网站设置</button></div></form>
+          <form id="couple-settings-form" class="settings-card"><div class="settings-card-head"><span class="eyebrow">ABOUT US</span><h2>你们的信息</h2></div><div class="avatar-pickers"><div class="avatar-setting"><div class="avatar-setting-preview" id="settings-avatar-a">🐻</div><label class="field">第一位头像<input name="avatarFileA" type="file" accept="image/*"/><small>照片不超过 4 MB</small></label><label class="field">头像表情<input name="avatarEmojiA" maxlength="8" placeholder="🐻"/><button type="button" class="text-button" data-avatar-reset="A">改用这个表情</button></label></div><div class="avatar-setting"><div class="avatar-setting-preview" id="settings-avatar-b">🐰</div><label class="field">第二位头像<input name="avatarFileB" type="file" accept="image/*"/><small>照片不超过 4 MB</small></label><label class="field">头像表情<input name="avatarEmojiB" maxlength="8" placeholder="🐰"/><button type="button" class="text-button" data-avatar-reset="B">改用这个表情</button></label></div></div><label class="field">第一位的称呼<input name="nameA" maxlength="16" placeholder="比如：小熊" required/></label><label class="field">第二位的称呼<input name="nameB" maxlength="16" placeholder="比如：小兔" required/></label><label class="field">在一起的日子<input name="since" type="date" required/><small>此日期会用于计算首页天数和纪念日。</small></label><div class="settings-actions"><button class="primary-button" type="submit">保存你们的信息</button></div></form>
+          <section class="settings-card"><div class="settings-card-head"><span class="eyebrow">LITTLE MOMENTS</span><h2>瞬间分类</h2><p>分类可增删改；删除分类时，相关回忆会移到默认分类。</p></div><form id="category-form" class="category-add"><label class="field">新分类名称<input name="name" maxlength="16" placeholder="例如：约会日" required/></label><button class="primary-button" type="submit">＋ 添加分类</button></form><div id="category-list" class="category-list"></div></section>
+        </div>
       </section>
       <footer class="app-footer">Made with <span>♥</span> for the two of us <i>·</i> 慢慢记录，慢慢相爱</footer>
     </main>
   </div>
-  <nav class="mobile-nav"><button class="active" data-view="home"><span>⌂</span>首页</button><button data-view="travel"><span>✈</span>足迹</button><button data-view="memories"><span>♡</span>回忆</button></nav>
-  <dialog id="editor-dialog"><form id="editor-form"><div class="dialog-head"><div><span class="eyebrow" id="dialog-eyebrow">A LITTLE STORY</span><h2 id="dialog-title">记下这一刻</h2></div><button type="button" class="icon-button" id="close-dialog" aria-label="关闭">×</button></div><input type="hidden" name="id"/><input type="hidden" name="syncId"/><input type="hidden" name="kind"/><div class="form-grid"><label class="field full">标题<input name="title" maxlength="48" placeholder="给这段故事起个名字" required/></label><label class="field">地点<input name="location" maxlength="48" placeholder="比如：杭州 · 西湖"/></label><label class="field">日期<input name="date" type="date"/></label><label class="field">类型<select name="status"><option value="visited">去过啦</option><option value="wishlist">想去看看</option><option value="daily">日常点滴</option></select></label><label class="field full">故事详情<textarea name="description" rows="4" maxlength="1000" placeholder="那天的天气、说过的话，还有想记住的小细节…"></textarea></label><label class="field full">添加照片或视频<input name="media" id="media-input" type="file" accept="image/*,video/*" multiple/><small>支持图片和视频，保存在本设备中。建议单个文件小于 8 MB。</small></label><div class="media-preview full" id="media-preview"></div></div><div class="dialog-actions"><button type="button" class="delete-button hidden" id="delete-entry">删除</button><span></span><button type="button" class="secondary-button" id="cancel-dialog">取消</button><button class="primary-button" type="submit">保存这份回忆</button></div></form></dialog>
+  <nav class="mobile-nav"><button class="active" data-view="home"><span>⌂</span>首页</button><button data-view="travel"><span>✈</span>足迹</button><button data-view="memories"><span>♡</span>回忆</button><button data-view="anniversaries"><span>♡</span>纪念日</button><button data-view="settings"><span>⚙</span>设置</button></nav>
+  <dialog id="editor-dialog"><form id="editor-form"><div class="dialog-head"><div><span class="eyebrow" id="dialog-eyebrow">A LITTLE STORY</span><h2 id="dialog-title">记下这一刻</h2></div><button type="button" class="icon-button" id="close-dialog" aria-label="关闭">×</button></div><input type="hidden" name="id"/><input type="hidden" name="syncId"/><input type="hidden" name="kind"/><div class="form-grid"><label class="field full">标题<input name="title" maxlength="48" placeholder="给这段故事起个名字" required/></label><label class="field">地点<input name="location" maxlength="48" placeholder="比如：杭州 · 西湖"/></label><label class="field">日期<input name="date" type="date"/></label><label class="field">类型<select name="status"><option value="visited">去过啦</option><option value="wishlist">想去看看</option><option value="daily">日常点滴</option></select></label><label class="field" id="entry-category-field">瞬间分类<select name="categoryId"></select></label><label class="field full">故事详情<textarea name="description" rows="4" maxlength="1000" placeholder="那天的天气、说过的话，还有想记住的小细节…"></textarea></label><label class="field full">添加照片或视频<input name="media" id="media-input" type="file" accept="image/*,video/*" multiple/><small>可一次选择多张照片和视频；单个文件不超过 8 MB，保存在本设备。</small></label><div class="media-preview full" id="media-preview"></div></div><div class="dialog-actions"><button type="button" class="delete-button hidden" id="delete-entry">删除</button><span></span><button type="button" class="secondary-button" id="cancel-dialog">取消</button><button class="primary-button" type="submit">保存这份回忆</button></div></form></dialog>
   <dialog id="detail-dialog"><div class="detail-content"><button class="icon-button detail-close" id="close-detail" aria-label="关闭">×</button><div id="detail-body"></div></div></dialog>
-  <dialog id="couple-dialog"><form id="couple-form" class="couple-form"><div class="dialog-head"><div><span class="eyebrow">YOUR LITTLE WORLD</span><h2>你们的专属信息</h2></div><button type="button" class="icon-button" id="close-couple" aria-label="关闭">×</button></div><div class="avatar-pickers"><label class="field">第一位头像<input name="avatarFileA" type="file" accept="image/*"/><small>上传照片（单张不超过 4 MB）</small></label><label class="field">头像表情<input name="avatarEmojiA" maxlength="8" placeholder="🐻"/><small>改填表情可切换回表情头像。</small></label><label class="field">第二位头像<input name="avatarFileB" type="file" accept="image/*"/><small>上传照片（单张不超过 4 MB）</small></label><label class="field">头像表情<input name="avatarEmojiB" maxlength="8" placeholder="🐰"/><small>改填表情可切换回表情头像。</small></label></div><label class="field">第一位的称呼<input name="nameA" maxlength="16" placeholder="比如：小熊" required/></label><label class="field">第二位的称呼<input name="nameB" maxlength="16" placeholder="比如：小兔" required/></label><label class="field">在一起的日子<input name="since" type="date" required/><small>首页天数会根据这个日期自动计算。</small></label><div class="dialog-actions"><span></span><button type="button" class="secondary-button" id="cancel-couple">取消</button><button class="primary-button" type="submit">保存</button></div></form></dialog>
   <dialog id="quotes-dialog"><div class="quotes-panel"><div class="dialog-head"><div><span class="eyebrow">WORDS FOR THE TWO OF YOU</span><h2>我们的句子库</h2></div><button type="button" class="icon-button" id="close-quotes" aria-label="关闭">×</button></div><form id="quote-form" class="quote-form"><input type="hidden" name="id"/><label class="field">句子<textarea name="text" rows="3" maxlength="160" placeholder="写下一句想留给彼此的话" required></textarea></label><label class="field">署名（可选）<input name="byline" maxlength="32" placeholder="比如：写给未来的我们"/></label><div class="quote-form-actions"><button type="button" class="secondary-button hidden" id="cancel-quote-edit">取消编辑</button><button class="primary-button" type="submit" id="save-quote">加入句子库</button></div></form><div id="quote-list" class="quote-list"></div></div></dialog>
-  <script src="./app.js?v=20261216" defer></script>
+  <script src="./src/js/core.js?v=20261221" defer></script>
+  <script src="./src/js/settings.js?v=20261221" defer></script>
+  <script src="./src/js/profile.js?v=20261221" defer></script>
+  <script src="./src/js/map.js?v=20261221" defer></script>
+  <script src="./src/js/memories.js?v=20261221" defer></script>
+  <script src="./src/js/quotes.js?v=20261221" defer></script>
+  <script src="./src/js/app.js?v=20261221" defer></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 FROM nginx:stable-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY index.html styles.css styles-extra.css app.js /usr/share/nginx/html/
-COPY maps /usr/share/nginx/html/maps
+COPY index.html /usr/share/nginx/html/
+COPY src /usr/share/nginx/html/src
+COPY assets /usr/share/nginx/html/assets
 EXPOSE 80
